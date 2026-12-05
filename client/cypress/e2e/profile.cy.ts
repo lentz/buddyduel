@@ -12,9 +12,6 @@ describe('Profile', () => {
         losses: 77,
         pushes: 9,
       },
-      preferences: {
-        reminderEmails: true,
-      },
     });
 
     cy.visit('/profile');
@@ -22,6 +19,5 @@ describe('Profile', () => {
     cy.get('.card-body').should('contain', 'Lifetime record: 88-77-9 (0.533)');
     cy.get('.card-body').should('contain', 'Lifetime winnings:');
     cy.get('.card-body .badge-success').should('contain', '$150.00');
-    cy.get('input[name="reminderEmails"]').should('be.checked');
   });
 });

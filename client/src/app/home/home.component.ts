@@ -1,17 +1,23 @@
 import { AsyncPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 
-import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, Observable, Subscription } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
 import { AuthService } from '../auth/auth.service';
 import { Duel } from '../duels/duel';
 import { DuelsService } from '../duels/duels.service';
+import { ToastService } from '../toast.service';
 import { DuelWeek } from '../duel-weeks/duel-week';
 import { DuelWeeksService } from '../duel-weeks/duel-weeks.service';
 
@@ -20,6 +26,7 @@ import { DuelWeeksService } from '../duel-weeks/duel-weeks.service';
   providers: [AuthService, DuelsService, DuelWeeksService],
   selector: 'app-home',
   styleUrls: ['./home.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.component.html',
 })
 export class HomeComponent implements OnInit {
@@ -28,10 +35,10 @@ export class HomeComponent implements OnInit {
   authService = inject(AuthService);
   private router = inject(Router);
   private titleService = inject(Title);
-  private toastr = inject(ToastrService);
+  private toastr = inject(ToastService);
 
-  acceptCode = '';
-  processingAccept = false;
+  acceptCode = signal('');
+  processingAccept = signal(false);
   refreshDuelWeeks$ = new BehaviorSubject<boolean>(true);
   currentDuelWeeks$!: Observable<DuelWeek[]>;
   refreshPendingDuels$ = new BehaviorSubject<boolean>(true);
@@ -64,17 +71,17 @@ export class HomeComponent implements OnInit {
   }
 
   acceptDuel(): void {
-    this.processingAccept = true;
+    this.processingAccept.set(true);
     this.duelsService
-      .acceptDuel(this.acceptCode)
+      .acceptDuel(this.acceptCode())
       .then(() => {
         this.refreshDuelWeeks$.next(true);
-        this.acceptCode = '';
-        this.processingAccept = false;
+        this.acceptCode.set('');
+        this.processingAccept.set(false);
         this.toastr.success('Duel accepted!');
       })
       .catch((err) => {
-        this.processingAccept = false;
+        this.processingAccept.set(false);
         this.toastr.error(err);
       });
   }

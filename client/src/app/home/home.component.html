@@ -63,24 +63,25 @@
       <div class="card">
         <div class="card-header">Accept Duel</div>
         <div class="card-body">
-          @if (processingAccept) {
+          @if (processingAccept()) {
             <div class="text-center">
               <i class="fa fa-circle-o-notch fa-spin fa-3x"></i>
             </div>
           }
-          @if (!processingAccept) {
+          @if (!processingAccept()) {
             <form class="form-inline accept-duel">
               <input
                 type="text"
                 class="form-control accept-duel"
                 name="acceptCode"
-                [(ngModel)]="acceptCode"
+                [ngModel]="acceptCode()"
+                (ngModelChange)="acceptCode.set($event)"
                 placeholder="Duel Code"
               />
               <button
                 (click)="acceptDuel()"
                 class="btn btn-primary"
-                [disabled]="acceptCode.length < 7"
+                [disabled]="acceptCode().length < 7"
               >
                 Accept Duel
               </button>

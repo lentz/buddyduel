@@ -31,15 +31,15 @@
   },
   "devDependencies": {
     "@angular/build": "^21.2.29",
-    "@angular/cli": "^21.2.29",
+    "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^21.1.1",
     "@angular/language-service": "^21.1.1",
     "@eslint/js": "^10.0.1",
     "@types/js-cookie": "^3.0.6",
-    "angular-eslint": "21.4.0",
+    "angular-eslint": "22.8.0",
     "cypress": "^16.2.0",
     "eslint": "^10.15.0",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.71.2"
+    "typescript-eslint": "8.74.0"
   }
 }

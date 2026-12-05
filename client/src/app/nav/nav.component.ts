@@ -1,13 +1,18 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
-import { ToastrService } from 'ngx-toastr';
 import { BehaviorSubject, merge, Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
 import { AuthService } from '../auth/auth.service';
+import { ToastService } from '../toast.service';
 import { DuelsService } from '../duels/duels.service';
 import { Duel } from '../duels/duel';
 
@@ -18,18 +23,19 @@ declare const jQuery: (selector: string) => { modal: (toggle: string) => void };
   providers: [AuthService, DuelsService],
   selector: 'app-nav',
   styleUrls: ['./nav.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nav.component.html',
 })
 export class NavComponent {
   private duelsService = inject(DuelsService);
   authService = inject(AuthService);
-  private toastr = inject(ToastrService);
+  private toastr = inject(ToastService);
 
-  betAmount = 0;
+  betAmount = signal(0);
   refreshDuels$ = new BehaviorSubject<boolean>(true);
   duels$!: Observable<Duel[]>;
-  sport = '';
-  sports: string[] = [];
+  sport = signal('');
+  sports = signal<string[]>([]);
 
   public constructor() {
     const duelsService = this.duelsService;
@@ -41,7 +47,7 @@ export class NavComponent {
         ),
       );
       duelsService.getSports().then((sports) => {
-        this.sports = sports;
+        this.sports.set(sports);
       });
     }
   }
@@ -52,11 +58,11 @@ export class NavComponent {
 
   createDuel(): void {
     this.duelsService
-      .createDuel({ betAmount: this.betAmount, sport: this.sport })
+      .createDuel({ betAmount: this.betAmount(), sport: this.sport() })
       .subscribe({
         next: () => {
           jQuery('#create-duel-modal').modal('hide');
-          this.betAmount = 0;
+          this.betAmount.set(0);
           this.toastr.success('Duel created!');
         },
         error: (err: unknown) => {

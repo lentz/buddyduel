@@ -22,10 +22,7 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "assets": ["src/assets"],
-            "styles": [
-              "src/styles.css",
-              "./node_modules/ngx-toastr/toastr.css"
-            ],
+            "styles": ["src/styles.css"],
             "scripts": [],
             "browser": "src/main.ts"
           },
@@ -85,10 +82,7 @@
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/assets"],
-            "styles": [
-              "src/styles.css",
-              "./node_modules/ngx-toastr/toastr.css"
-            ],
+            "styles": ["src/styles.css"],
             "scripts": []
           }
         },

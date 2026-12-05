@@ -1,6 +1,7 @@
 import {
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr
 } from '@angular/common/http';
 import {
   enableProdMode,
@@ -9,10 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter, Routes } from '@angular/router';
-
-import { provideToastr } from 'ngx-toastr';
 
 import { AppComponent } from 'app/app.component';
 import { DuelComponent } from 'app/duels/duel.component';
@@ -36,9 +34,7 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideZoneChangeDetection(),
     importProvidersFrom(BrowserModule, FormsModule),
-    provideToastr(),
-    provideHttpClient(withInterceptorsFromDi()),
-    provideAnimations(),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideRouter(routes),
   ],
 }).catch((err) => console.error(err));

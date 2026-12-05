@@ -24,15 +24,6 @@ async function getPerformance(userId: string) {
   );
 }
 
-async function getPreferences(userId: string) {
-  return {
-    preferences: Object.assign(
-      { reminderEmails: true },
-      (await user.getInfo(userId)).user_metadata || {},
-    ),
-  };
-}
-
 export async function authenticate(
   req: Request<null, null, null, { code: string }>,
   res: Response,
@@ -85,15 +76,5 @@ export async function logout(req: Request, res: Response) {
 }
 
 export async function show(req: Request, res: Response) {
-  res.json(
-    Object.assign(
-      await getPerformance(req.session.userId ?? ''),
-      await getPreferences(req.session.userId ?? ''),
-    ),
-  );
-}
-
-export async function update(req: Request, res: Response) {
-  await user.updateMetadata(req.session.userId ?? '', req.body);
-  res.status(204).send();
+  res.json(await getPerformance(req.session.userId ?? ''));
 }

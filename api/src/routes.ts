@@ -41,6 +41,6 @@ router
   .get(duelWeeksController.show)
   .put(duelWeeksController.update);
 
-router.route('/profile').get(usersController.show).put(usersController.update);
+router.route('/profile').get(usersController.show);
 
 export default router;

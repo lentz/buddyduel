@@ -8,6 +8,7 @@ permissions:
 
 jobs:
   update-duel-weeks:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}

@@ -13,6 +13,7 @@ import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, Routes } from '@angular/router';
 
 import { AppComponent } from 'app/app.component';
+import { requireLogin, resumeAfterLogin } from 'app/auth/auth.guard';
 import { DuelComponent } from 'app/duels/duel.component';
 import { DuelWeekComponent } from 'app/duel-weeks/duel-week.component';
 import { HomeComponent } from 'app/home/home.component';
@@ -24,10 +25,23 @@ if (environment.production) {
 }
 
 const routes: Routes = [
-  { path: 'duels/:id', component: DuelComponent },
-  { path: 'duel-weeks/:id', component: DuelWeekComponent },
-  { path: 'profile', component: UserProfileComponent },
-  { path: '**', component: HomeComponent },
+  {
+    path: '',
+    pathMatch: 'full',
+    component: HomeComponent,
+    canActivate: [resumeAfterLogin],
+  },
+  { path: 'login', component: HomeComponent },
+  {
+    path: '',
+    canActivateChild: [requireLogin],
+    children: [
+      { path: 'duels/:id', component: DuelComponent },
+      { path: 'duel-weeks/:id', component: DuelWeekComponent },
+      { path: 'profile', component: UserProfileComponent },
+    ],
+  },
+  { path: '**', redirectTo: '/' },
 ];
 
 bootstrapApplication(AppComponent, {

@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 import { BehaviorSubject, Observable, Subscription } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
@@ -33,7 +33,6 @@ export class HomeComponent implements OnInit {
   private duelsService = inject(DuelsService);
   private duelWeeksService = inject(DuelWeeksService);
   authService = inject(AuthService);
-  private router = inject(Router);
   private titleService = inject(Title);
   private toastr = inject(ToastService);
 
@@ -62,7 +61,6 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.router.navigateByUrl('/');
     this.titleService.setTitle('BuddyDuel');
   }
 

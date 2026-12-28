@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import Cookies from 'js-cookie';
 import { environment } from '../../environments/environment';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AuthService {
   private clientId = 'GSkOJccgw4k4qwHUuHu5oKEv8lWUHdF8';
   private auth0URL = 'https://buddyduel.us.auth0.com';

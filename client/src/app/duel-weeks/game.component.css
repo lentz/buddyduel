@@ -73,3 +73,22 @@
 .spread {
   margin-left: 5px;
 }
+
+@media (prefers-color-scheme: dark) {
+  .badge-primary {
+    background-color: #087d98;
+  }
+
+  .btn-outline-primary {
+    color: #5ab2c7;
+    border-color: #5ab2c7;
+  }
+
+  .btn-outline-primary:hover,
+  .btn-outline-primary:focus,
+  .btn-outline-primary.active {
+    background-color: #087d98;
+    border-color: #087d98;
+    color: #ffffff;
+  }
+}

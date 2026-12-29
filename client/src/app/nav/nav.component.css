@@ -31,3 +31,24 @@
 #create-duel-modal .input-group {
   margin: 0 0.5rem 0 0.5rem;
 }
+
+@media (prefers-color-scheme: dark) {
+  #create-duel-modal {
+    color: #e6ecee;
+  }
+
+  .navbar-collapse .dropdown-menu {
+    background-color: #1c2a30;
+    border-color: #35464d;
+  }
+
+  .navbar-collapse .dropdown-menu .dropdown-item {
+    color: #e6ecee;
+  }
+
+  .navbar-collapse .dropdown-menu .dropdown-item:hover,
+  .navbar-collapse .dropdown-menu .dropdown-item:focus {
+    background-color: #35464d;
+    color: #ffffff;
+  }
+}

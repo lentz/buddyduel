@@ -21,3 +21,102 @@ ul {
 .btn {
   cursor: pointer;
 }
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #121c20;
+    color: #e6ecee;
+  }
+
+  a,
+  a:hover {
+    color: #ff8a4c;
+  }
+
+  body .card {
+    background-color: #1c2a30;
+    border-color: #35464d;
+    color: #e6ecee;
+  }
+
+  body .card-header,
+  body .card-footer {
+    background-color: #24353c;
+    border-color: #35464d;
+  }
+
+  body .table,
+  body .table-bordered td {
+    color: #e6ecee;
+    border-color: #35464d;
+  }
+
+  body .game-card .score,
+  body .pending-duels pre {
+    color: #e6ecee;
+  }
+
+  body .form-control,
+  body .input-group-addon {
+    background-color: #1c2a30;
+    border-color: #52666e;
+    color: #e6ecee;
+  }
+
+  body .form-control::placeholder {
+    color: #aebdc2;
+  }
+
+  body .form-control:focus {
+    background-color: #1c2a30;
+    color: #e6ecee;
+  }
+
+  body .modal-content {
+    background-color: #1c2a30;
+    border-color: #35464d;
+  }
+
+  body .modal-header,
+  body .modal-footer {
+    border-color: #35464d;
+  }
+
+  body .close {
+    color: #e6ecee;
+    text-shadow: none;
+  }
+
+  body .btn-light {
+    background-color: #24353c;
+    border-color: #52666e;
+    color: #e6ecee;
+  }
+
+  body .btn-outline-secondary {
+    color: #c4d0d4;
+  }
+
+  body .text-muted,
+  body .text-secondary {
+    color: #aebdc2 !important;
+  }
+
+  body .alert-warning {
+    background-color: #493b1e;
+    border-color: #705c2b;
+    color: #f4df9b;
+  }
+
+  body .skeleton span {
+    background-color: #35464d;
+  }
+
+  body .loading {
+    background-color: #35464d;
+  }
+}
